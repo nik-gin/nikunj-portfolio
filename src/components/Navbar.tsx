@@ -1,24 +1,23 @@
 import React, { useState } from 'react';
-import { Sparkles, Menu, X } from 'lucide-react';
+import { TailordEmblem } from './Hero';
+import { Menu, X } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 py-4 backdrop-blur-md bg-background/85 border-b border-neutral-800/60 flex items-center justify-between">
-      {/* Brand logo & wordmark */}
-      <a href="#hero" className="flex items-center gap-3 group text-decoration-none">
-        <div className="w-9 h-9 rounded-full border border-accent flex items-center justify-center relative shadow-[0_0_12px_rgba(126,172,129,0.35)] group-hover:scale-105 transition-transform">
-          <Sparkles className="w-4 h-4 text-accent fill-accent/30 animate-pulse" />
-        </div>
-        <div className="flex flex-col">
-          <span className="font-serif text-xl sm:text-2xl tracking-wider text-primary font-normal leading-none">
-            NIKUNJ CHAPTE
-          </span>
-          <span className="font-mono text-[10px] tracking-widest text-muted uppercase">
-            STUDENT ✦ BUILDER ✦ GLOVE FOUNDER
-          </span>
-        </div>
+    <header className="fixed top-0 left-0 right-0 z-50 p-3 sm:px-6 backdrop-blur-md bg-[#181717]/85 border-b border-neutral-800/60 flex items-center justify-between">
+      {/* Brand logo & wordmark matching yA in tailord.design */}
+      <a
+        href="#hero"
+        aria-label="Nikunj Chapte Home"
+        className="hover:no-underline flex items-center gap-2.5 text-decoration-none group"
+      >
+        <TailordEmblem size={42} color="var(--color-accent)" className="group-hover:scale-105 transition-transform" />
+        <span className="uppercase text-xs sm:text-sm leading-4 text-accent font-serif tracking-wider flex flex-col">
+          <span>NIKUNJ CHAPTE</span>
+          <span className="bg-accent w-7 h-1 inline-block shadow-[0_0_8px_var(--color-accent)] mt-0.5" />
+        </span>
       </a>
 
       {/* Desktop Navigation */}
@@ -35,7 +34,7 @@ export const Navbar: React.FC = () => {
           Projects
         </a>
         <span className="text-muted/50">✧</span>
-        <a href="#achievements" className="hover:text-accent transition-colors">
+        <a href="#achievements" className="hover:text-accentThree transition-colors">
           Achievements
         </a>
         <span className="text-muted/50">✧</span>
@@ -50,7 +49,7 @@ export const Navbar: React.FC = () => {
           href="https://glove-sotre.in"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-xs px-3 py-1.5 rounded-full border border-accentTwo/60 text-accentTwo hover:bg-accentTwo hover:text-background transition-all"
+          className="font-mono text-xs px-3.5 py-1.5 rounded-full border border-accentTwo/60 text-accentTwo hover:bg-accentTwo hover:text-background transition-all"
         >
           GLOVE STORE ↗
         </a>
@@ -59,7 +58,7 @@ export const Navbar: React.FC = () => {
       {/* Mobile Menu Toggle */}
       <button
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className="lg:hidden text-primary p-1 hover:text-accent"
+        className="lg:hidden text-primary p-1 hover:text-accent cursor-pointer"
         aria-label="Toggle Menu"
       >
         {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -92,7 +91,7 @@ export const Navbar: React.FC = () => {
           <a
             href="#achievements"
             onClick={() => setMobileMenuOpen(false)}
-            className="hover:text-accent py-2 border-b border-neutral-900"
+            className="hover:text-accentThree py-2 border-b border-neutral-900"
           >
             Achievements
           </a>

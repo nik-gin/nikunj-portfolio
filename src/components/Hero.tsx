@@ -1,102 +1,127 @@
 import React from 'react';
 import { Button } from './Button';
 
+// Exact 4-Point Star in Elongated O SVG Emblem from tailord.design (gA)
+export const TailordEmblem: React.FC<{ size?: number; className?: string; color?: string }> = ({
+  size = 64,
+  className = '',
+  color = 'var(--color-accent)'
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 57.79 76.59"
+    width={size}
+    height={(size * 76.59) / 57.79}
+    fill={color}
+    className={className}
+    style={{ filter: `drop-shadow(0 0 16px ${color}66)` }}
+  >
+    <g id="Layer_8" data-name="Layer 8">
+      {/* Outer elongated oval O */}
+      <path d="M0,37.8c0-11.4,2.74-20.55,8.22-27.45C13.7,3.45,20.54,0,28.74,0s15.18,3.41,20.73,10.24c5.55,6.83,8.32,16.14,8.32,27.94s-2.66,20.7-7.97,27.78c-5.31,7.08-12.3,10.62-20.97,10.62s-15.35-3.54-20.75-10.62C2.7,58.88,0,49.5,0,37.8ZM8.97,38.19c0,11.87,1.7,20.79,5.11,26.75,3.41,5.96,8.52,8.93,15.33,8.93,5.98,0,10.7-2.98,14.17-8.93,3.47-5.96,5.21-14.83,5.21-26.64s-1.71-20.27-5.13-26.39c-3.42-6.12-8.38-9.18-14.88-9.18s-11.3,2.99-14.7,8.96c-3.41,5.97-5.11,14.81-5.11,26.5Z" />
+      {/* Inner 4-point spark/star */}
+      <path d="M38.24,37.1c-5.16,0-9.34-6.24-9.34-13.93,0,7.7-4.18,13.93-9.34,13.93,5.16,0,9.34,6.24,9.34,13.93,0-7.7,4.18-13.93,9.34-13.93Z" />
+    </g>
+  </svg>
+);
+
 export const Hero: React.FC = () => {
   return (
-    <section
-      id="hero"
-      className="relative min-h-[96vh] flex flex-col items-center justify-center text-center px-4 pt-24 pb-16 overflow-hidden"
-    >
-      {/* Background radial phosphor glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-accent/6 rounded-full blur-[150px] pointer-events-none" />
-
-      {/* Top 4-Point Star Monogram Emblem */}
-      <div className="mb-6 relative group">
-        <div className="w-16 h-16 rounded-full border border-accent/40 flex items-center justify-center mx-auto shadow-[0_0_28px_rgba(126,172,129,0.25)] group-hover:scale-110 transition-transform">
-          <svg className="w-8 h-8 text-accent fill-accent animate-pulse" viewBox="0 0 24 24">
-            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
-          </svg>
-        </div>
-        <span className="font-mono text-[11px] uppercase tracking-widest text-muted block mt-3">
-          ✦ EST. 2026 ✦ PUNE / INDIA
-        </span>
-      </div>
-
-      {/* Arched SVG Wordmark for NIKUNJ CHAPTE */}
-      <div className="w-full max-w-4xl mx-auto px-2 relative">
-        <svg
-          viewBox="0 0 900 180"
-          className="w-full h-auto max-h-[160px] sm:max-h-[220px] select-none filter drop-shadow-[0_0_24px_rgba(255,253,219,0.3)]"
-          aria-label="NIKUNJ CHAPTE"
-        >
-          {/* Subtle curved arc path */}
-          <path
-            id="arch-curve"
-            d="M 50,155 Q 450,45 850,155"
-            fill="transparent"
-          />
-          <text className="font-serif fill-primary text-[72px] sm:text-[84px] tracking-widest uppercase">
-            <textPath
-              href="#arch-curve"
-              startOffset="50%"
-              textAnchor="middle"
-              className="crt-heading-glow"
-            >
-              NIKUNJ CHAPTE
-            </textPath>
-          </text>
-        </svg>
-      </div>
-
-      {/* Narrative Subtitle matching Tailor'd design rhythm */}
-      <p className="font-serif italic text-2xl sm:text-3xl text-crt max-w-2xl mx-auto mt-4 leading-relaxed">
-        1st Year B.Tech Student, Software Developer & Founder of{' '}
-        <a
-          href="https://glove-sotre.in"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-accentTwo not-italic font-normal underline decoration-accentTwo/60 underline-offset-4 hover:text-white transition-colors"
-        >
-          Glove
-        </a>
-        .
-      </p>
-
-      <p className="font-mono text-xs sm:text-sm text-muted uppercase tracking-widest max-w-xl mx-auto mt-3">
-        CRAFTING BESPOKE DIGITAL SYSTEMS, EXPERIMENTAL AI ENGINES & STREETWEAR ARCHITECTURE
-      </p>
-
-      {/* Action Buttons with signature Tailor'd double borders and concentric rings */}
-      <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-10">
-        <Button href="#projects" variant="purple">
-          VIEW WORK
-        </Button>
-        <Button href="#contact" variant="yellow">
-          SUMMON ME
-        </Button>
-      </div>
-
-      {/* Authentic Tailor'd Rotated Triple Chevron Scroll Indicator */}
-      <a
-        href="#about"
-        className="mt-16 inline-flex flex-col items-center gap-2 group cursor-pointer"
-        aria-label="Scroll down to About"
+    <>
+      {/* Scene 0: Overview / Hero matching bO in tailord.design */}
+      <section
+        id="hero"
+        className="relative min-h-[92vh] flex flex-col items-center justify-center text-center px-4 pt-24 pb-12 select-none"
       >
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted group-hover:text-accent transition-colors">
-          SCROLL TO EXPLORE
-        </span>
-        <div className="flex flex-col items-center -space-y-1 text-accent animate-blinking group-hover:translate-y-1 transition-transform">
-          <svg className="w-5 h-5 fill-none stroke-current stroke-[2.5]" viewBox="0 0 24 24">
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-          <svg className="w-5 h-5 fill-none stroke-current stroke-[2.5] opacity-70" viewBox="0 0 24 24">
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-          <svg className="w-5 h-5 fill-none stroke-current stroke-[2.5] opacity-40" viewBox="0 0 24 24">
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
+        {/* Fixed subtle radial background glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-accent/8 rounded-full blur-[140px] pointer-events-none" />
+
+        {/* Central Iconic Emblem */}
+        <div className="mb-6 animate-pulse" style={{ animationDuration: '4s' }}>
+          <TailordEmblem size={110} color="var(--color-accent)" />
         </div>
-      </a>
-    </section>
+
+        {/* Title: NIKUNJ CHAPTE in Instrument Serif */}
+        <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-primary tracking-tight uppercase leading-none mb-6 crt-heading-glow max-w-4xl mx-auto">
+          NIKUNJ CHAPTE
+        </h1>
+
+        {/* Tailor'd Nav List matching exact layout */}
+        <ul
+          className="justify-center flex flex-wrap items-center gap-4 sm:gap-8 font-mono text-xs sm:text-sm uppercase tracking-widest mb-10"
+          style={{ color: 'var(--color-crt)' }}
+        >
+          <li>
+            <a href="#about" className="hover:text-accent transition-colors">
+              about
+            </a>
+          </li>
+          <li className="text-muted/60">✧</li>
+          <li>
+            <a href="#stack" className="hover:text-accent transition-colors">
+              tech stack
+            </a>
+          </li>
+          <li className="text-muted/60">✧</li>
+          <li>
+            <a href="#projects" className="hover:text-accentTwo transition-colors">
+              projects
+            </a>
+          </li>
+          <li className="text-muted/60">✧</li>
+          <li>
+            <a href="#achievements" className="hover:text-accentThree transition-colors">
+              honors
+            </a>
+          </li>
+          <li className="text-muted/60">✧</li>
+          <li>
+            <a href="#contact" className="hover:text-accentThree transition-colors">
+              contact
+            </a>
+          </li>
+        </ul>
+
+        {/* Action CTAs */}
+        <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
+          <Button href="#projects" variant="purple">
+            VIEW WORK
+          </Button>
+          <Button href="#contact" variant="yellow">
+            SUMMON ME
+          </Button>
+        </div>
+
+        {/* Authentic Tailord Chevron scroll link to #intro */}
+        <a
+          href="#intro"
+          aria-label="Scroll to intro"
+          className="cursor-pointer inline-flex flex-col items-center text-accent animate-blinking hover:translate-y-1 transition-transform mt-4"
+        >
+          <svg
+            className="w-6 h-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+      </section>
+
+      {/* Scene 1: Intro Section matching SO in tailord.design */}
+      <section id="intro" className="py-24 px-4 text-center max-w-3xl mx-auto">
+        <p className="font-serif text-2xl sm:text-3xl md:text-4xl text-primary leading-relaxed">
+          Nikunj Chapte is a software developer & founder
+          <br />
+          Crafting bespoke digital experiences, high-performance web systems, and custom software architecture.
+          <br />
+          <span className="font-mono text-xs sm:text-sm text-muted tracking-widest uppercase block mt-4">
+            ✦ Est. 2026 ✦ Pune, India ✦
+          </span>
+        </p>
+      </section>
+    </>
   );
 };

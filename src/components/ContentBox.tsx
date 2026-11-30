@@ -6,7 +6,6 @@ interface ContentBoxProps {
   description?: string;
   variant?: 'green' | 'purple' | 'yellow';
   icon?: React.ReactNode;
-  align?: 'left' | 'right' | 'center';
   className?: string;
 }
 
@@ -16,17 +15,16 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
   description,
   variant = 'green',
   icon,
-  align = 'left',
   className = '',
 }) => {
-  const colorClass =
+  const borderClass =
     variant === 'purple'
-      ? 'content-box-purple text-accentTwo'
+      ? 'border-accentTwo text-accentTwo'
       : variant === 'yellow'
-      ? 'content-box-yellow text-accentThree'
-      : 'text-accent';
+      ? 'border-accentThree text-accentThree'
+      : 'border-accent text-accent';
 
-  const headingColor =
+  const headingClass =
     variant === 'purple'
       ? 'text-accentTwo'
       : variant === 'yellow'
@@ -34,26 +32,20 @@ export const ContentBox: React.FC<ContentBoxProps> = ({
       : 'text-accent';
 
   return (
-    <div
-      className={`max-w-[440px] flex flex-col gap-3 ${
-        align === 'right' ? 'items-end text-right' : align === 'center' ? 'items-center text-center' : 'items-start text-left'
-      } ${className}`}
-    >
-      <div className={`content-box-header rounded-sm ${colorClass}`}>
-        {icon && <span className="w-4 h-4 flex items-center justify-center">{icon}</span>}
-        <h2 className={`text-2xl sm:text-3xl font-serif uppercase tracking-wider ${headingColor}`}>
-          {title}
-        </h2>
-      </div>
-
+    <div className={`content-box ${className}`}>
       {eyebrow && (
-        <span className="font-mono text-xs uppercase tracking-widest text-muted">
+        <span className="font-mono text-[10px] tracking-widest text-muted uppercase block mb-2">
           {eyebrow}
         </span>
       )}
-
+      <div className={`flex items-center gap-3 border ${borderClass} px-4 py-1.5 rounded-sm`}>
+        {icon && <span className="w-6 h-6 flex items-center justify-center">{icon}</span>}
+        <h2 className={`font-serif text-3xl sm:text-4xl uppercase tracking-wider ${headingClass}`}>
+          {title}
+        </h2>
+      </div>
       {description && (
-        <p className="font-mono text-sm leading-relaxed text-crt">
+        <p className="font-mono text-sm sm:text-base leading-relaxed text-crt text-justify mt-3">
           {description}
         </p>
       )}
