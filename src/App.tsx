@@ -1,5 +1,7 @@
 import React from 'react';
+import { Preloader } from './components/Preloader';
 import { RavineBackground } from './components/RavineBackground';
+import { SideTerminals } from './components/SideTerminals';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -13,8 +15,14 @@ import { SectionIndicator } from './components/SectionIndicator';
 export function App() {
   return (
     <div className="relative min-h-screen bg-background text-primary selection:bg-highlight/30 selection:text-white">
-      {/* Fixed Ambient 3D Terrain Background */}
+      {/* Retro CRT ASCII Preloader */}
+      <Preloader />
+
+      {/* Fixed Ambient 3D Terrain Canyon Background */}
       <RavineBackground />
+
+      {/* Side Terminal Monospace Streams */}
+      <SideTerminals />
 
       {/* Fixed Navigation Bar */}
       <Navbar />

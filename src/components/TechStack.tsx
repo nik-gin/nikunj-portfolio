@@ -88,50 +88,52 @@ export const TechStack: React.FC = () => {
       </div>
 
       {/* Tarot Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {STACK_DATA.map((item) => (
           <div
             key={item.number}
-            className="group relative p-6 rounded-2xl border border-neutral-800 bg-neutral-900/40 hover:border-accent/60 transition-all duration-300 flex flex-col justify-between min-h-[290px] shadow-lg hover:shadow-[0_0_30px_rgba(126,172,129,0.12)]"
+            className="arch-card-wrapper group cursor-default transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_0_35px_rgba(126,172,129,0.2)]"
           >
-            {/* Top row: Number and Icon */}
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-xs tracking-widest text-muted border border-neutral-800 px-2.5 py-1 rounded">
-                  {item.number}
-                </span>
-                <div className="p-2 rounded-lg bg-neutral-800/60 border border-neutral-700/40 group-hover:scale-110 transition-transform">
-                  {item.icon}
+            <div className="arch-card-inner p-6 flex flex-col justify-between min-h-[350px]">
+              {/* Top row: Number and Icon */}
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono text-xs tracking-widest text-muted border border-neutral-800 px-2.5 py-1 rounded-full bg-neutral-900">
+                    {item.number}
+                  </span>
+                  <div className="p-2.5 rounded-full bg-neutral-800/80 border border-neutral-700/50 group-hover:scale-110 transition-transform">
+                    {item.icon}
+                  </div>
                 </div>
+
+                {/* Title & Category */}
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted block mb-1">
+                  {item.category}
+                </span>
+                <h3 className="text-3xl font-serif text-primary group-hover:text-accent transition-colors">
+                  {item.name}
+                </h3>
+                <span className="font-mono text-[10px] text-accent font-semibold block mb-3">
+                  ✦ {item.level}
+                </span>
+
+                {/* Narrative */}
+                <p className="font-mono text-xs text-crt leading-relaxed">
+                  {item.description}
+                </p>
               </div>
 
-              {/* Title & Category */}
-              <span className="font-mono text-[11px] uppercase tracking-wider text-muted block mb-1">
-                {item.category}
-              </span>
-              <h3 className="text-3xl font-serif text-primary group-hover:text-accent transition-colors">
-                {item.name}
-              </h3>
-              <span className="font-mono text-[10px] text-accent font-semibold block mb-3">
-                {item.level}
-              </span>
-
-              {/* Narrative */}
-              <p className="font-mono text-xs text-crt leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-
-            {/* Bottom tags */}
-            <div className="flex flex-wrap gap-1.5 pt-4 border-t border-neutral-800/80 mt-4">
-              {item.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-neutral-800/60 text-muted"
-                >
-                  {tag}
-                </span>
-              ))}
+              {/* Bottom tags */}
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-neutral-800/80 mt-4">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-neutral-800/80 text-muted"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         ))}

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ContentBox } from './ContentBox';
 import { Button } from './Button';
-import { ExternalLink, Eye, X, Sparkles, Layers, Cpu, Code2, ShoppingBag, Radio } from 'lucide-react';
+import { ExternalLink, X, Radio } from 'lucide-react';
 
 interface Project {
   id: string;
@@ -16,7 +16,6 @@ interface Project {
   link?: string;
   linkLabel?: string;
   tags: string[];
-  icon: React.ReactNode;
 }
 
 const PROJECTS: Project[] = [
@@ -32,12 +31,11 @@ const PROJECTS: Project[] = [
       'Engineered digital storefront infrastructure and responsive checkout workflows',
       'Developed modern minimalist brand identity with high-contrast aesthetic',
       'Integrated real-time catalog management and inventory pipeline',
-      'Deployed on custom domain: glove-sotre.in'
+      'Live deployment on custom domain: glove-sotre.in'
     ],
     link: 'https://glove-sotre.in',
     linkLabel: 'VISIT GLOVE STORE',
-    tags: ['E-COMMERCE', 'BRAND IDENTITY', 'STREETWEAR', 'WEB ARCHITECTURE'],
-    icon: <ShoppingBag className="w-5 h-5 text-accentTwo" />
+    tags: ['E-COMMERCE', 'BRAND IDENTITY', 'STREETWEAR', 'WEB ARCHITECTURE']
   },
   {
     id: 'gram-os',
@@ -53,8 +51,7 @@ const PROJECTS: Project[] = [
       'Designed to test algorithm efficiency and minimal overhead footprint'
     ],
     linkLabel: 'INSPECT ARCHITECTURE',
-    tags: ['C++', 'SYSTEMS', 'OS DESIGN', 'LOW LEVEL'],
-    icon: <Cpu className="w-5 h-5 text-accentTwo" />
+    tags: ['C++', 'SYSTEMS', 'OS DESIGN', 'LOW LEVEL']
   },
   {
     id: 'ai-tokenizer',
@@ -70,8 +67,7 @@ const PROJECTS: Project[] = [
       'Evaluated against standard BPE implementations for processing speed'
     ],
     linkLabel: 'VIEW TOKENIZER SPECS',
-    tags: ['PYTHON', 'NLP', 'MACHINE LEARNING', 'DATA STRUCTURES'],
-    icon: <Sparkles className="w-5 h-5 text-accentTwo" />
+    tags: ['PYTHON', 'NLP', 'MACHINE LEARNING', 'DATA STRUCTURES']
   },
   {
     id: 'perplexity-calc',
@@ -87,26 +83,7 @@ const PROJECTS: Project[] = [
       'Designed for benchmarking custom language generation experiments'
     ],
     linkLabel: 'EXPLORE METRICS',
-    tags: ['PYTHON', 'STATISTICS', 'AI BENCHMARKS', 'LLM EVAL'],
-    icon: <Layers className="w-5 h-5 text-accentTwo" />
-  },
-  {
-    id: 'sn-app',
-    title: 'SN App Contributions',
-    punchline: 'Open-Source & Platform Feature Contributions',
-    category: 'OPEN SOURCE / PLATFORM',
-    role: 'Core Contributor',
-    year: '2024–2025',
-    description: 'Key open-source and ecosystem code contributions to the SN App project, improving application responsiveness, refining component layouts, and implementing bug resolutions.',
-    details: [
-      'Contributed modular UI components and responsive styling fixes',
-      'Refactored data fetching logic to eliminate render bottlenecks',
-      'Collaborated on git workflows and pull request reviews'
-    ],
-    link: 'https://github.com',
-    linkLabel: 'VIEW REPO CONTRIBUTIONS',
-    tags: ['JAVASCRIPT', 'REACT', 'GIT CONTRIBUTIONS', 'OPEN SOURCE'],
-    icon: <Code2 className="w-5 h-5 text-accentTwo" />
+    tags: ['PYTHON', 'STATISTICS', 'AI BENCHMARKS', 'LLM EVAL']
   },
   {
     id: 'iot-beginners',
@@ -136,8 +113,24 @@ const PROJECTS: Project[] = [
     ],
     link: 'https://github.com/nik-gin/IoT-For-Beginners/tree/R15-all-tasks',
     linkLabel: 'VIEW GITHUB BRANCH (R15)',
-    tags: ['IOT', 'PYTHON', 'C++', 'SENSORS', '10 R15 TASKS', 'OPEN SOURCE'],
-    icon: <Radio className="w-5 h-5 text-accentTwo" />
+    tags: ['IOT', 'PYTHON', 'C++', 'SENSORS', '10 R15 TASKS', 'OPEN SOURCE']
+  },
+  {
+    id: 'sn-app',
+    title: 'SN App Contributions',
+    punchline: 'Open-Source & Platform Feature Contributions',
+    category: 'OPEN SOURCE / PLATFORM',
+    role: 'Core Contributor',
+    year: '2024–2025',
+    description: 'Key open-source and ecosystem code contributions to the SN App project, improving application responsiveness, refining component layouts, and implementing bug resolutions.',
+    details: [
+      'Contributed modular UI components and responsive styling fixes',
+      'Refactored data fetching logic to eliminate render bottlenecks',
+      'Collaborated on git workflows and pull request reviews'
+    ],
+    link: 'https://github.com/nik-gin',
+    linkLabel: 'VIEW REPO CONTRIBUTIONS',
+    tags: ['JAVASCRIPT', 'REACT', 'GIT CONTRIBUTIONS', 'OPEN SOURCE']
   }
 ];
 
@@ -153,7 +146,14 @@ export const Projects: React.FC = () => {
           eyebrow="PORTFOLIO & VENTURES"
           description="A curated compilation of entrepreneurial ventures, custom systems architecture, and AI research tools."
           variant="purple"
-          icon={<Eye className="w-4 h-4 text-accentTwo" />}
+          icon={
+            /* Tailor'd Concentric Eye SVG */
+            <svg className="w-5 h-5 text-accentTwo stroke-current fill-none stroke-[1.5]" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="12" rx="9" ry="6" />
+              <circle cx="12" cy="12" r="3" />
+              <circle cx="12" cy="12" r="1" fill="currentColor" />
+            </svg>
+          }
         />
         <div className="font-mono text-xs text-muted uppercase tracking-widest text-right hidden md:block">
           <span>06 FEATURED RELEASES</span>
@@ -168,57 +168,66 @@ export const Projects: React.FC = () => {
           <div
             key={project.id}
             onClick={() => setSelectedProject(project)}
-            className="group cursor-pointer rounded-3xl border border-neutral-800 bg-neutral-900/40 hover:border-accentTwo/80 p-6 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_0_35px_rgba(187,123,252,0.18)] min-h-[380px]"
+            className="arch-card-wrapper group cursor-pointer transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(187,123,252,0.25)]"
           >
-            <div>
-              {/* Top Meta */}
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-[10px] tracking-widest text-accentTwo uppercase border border-accentTwo/30 px-2 py-0.5 rounded">
-                  {project.category}
-                </span>
-                <span className="font-mono text-xs text-muted">{project.year}</span>
-              </div>
-
-              {/* Title & Punchline */}
-              <h3 className="text-3xl font-serif text-primary group-hover:text-accentTwo transition-colors mb-2 leading-tight">
-                {project.title}
-              </h3>
-              <p className="font-serif italic text-base text-crt mb-4">
-                {project.punchline}
-              </p>
-
-              {/* Summary */}
-              <p className="font-mono text-xs text-crt leading-relaxed line-clamp-3">
-                {project.description}
-              </p>
-
-              {project.tasks && (
-                <div className="mt-3 py-1.5 px-2.5 rounded-lg bg-accentTwo/10 border border-accentTwo/30 flex items-center justify-between">
-                  <span className="font-mono text-[10px] text-accentTwo font-semibold">
-                    10 APPLIED TASKS (T041–T050)
+            <div className="arch-card-inner p-6 flex flex-col justify-between min-h-[420px]">
+              <div>
+                {/* Arched Top Header with Concentric Eye */}
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono text-[10px] tracking-widest text-accentTwo uppercase border border-accentTwo/30 px-2.5 py-0.5 rounded-full bg-accentTwo/10">
+                    {project.category}
                   </span>
-                  <span className="font-mono text-[9px] text-accent font-bold">
-                    ✓ PASS
-                  </span>
+                  <div className="w-8 h-8 rounded-full border border-accentTwo/40 flex items-center justify-center text-accentTwo group-hover:scale-110 transition-transform">
+                    <svg className="w-4 h-4 stroke-current fill-none stroke-[1.8]" viewBox="0 0 24 24">
+                      <ellipse cx="12" cy="12" rx="9" ry="6" />
+                      <circle cx="12" cy="12" r="3" />
+                      <circle cx="12" cy="12" r="1" fill="currentColor" />
+                    </svg>
+                  </div>
                 </div>
-              )}
-            </div>
 
-            {/* Bottom Section */}
-            <div className="mt-6 pt-4 border-t border-neutral-800/80">
-              <div className="flex flex-wrap gap-1 mb-4">
-                {project.tags.slice(0, 3).map((tag) => (
-                  <span
-                    key={tag}
-                    className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-neutral-800/80 text-muted"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                {/* Title & Punchline */}
+                <h3 className="text-3xl font-serif text-primary group-hover:text-accentTwo transition-colors mb-2 leading-tight">
+                  {project.title}
+                </h3>
+                <p className="font-serif italic text-base text-crt mb-3">
+                  {project.punchline}
+                </p>
+
+                {/* Summary */}
+                <p className="font-mono text-xs text-crt leading-relaxed line-clamp-3">
+                  {project.description}
+                </p>
+
+                {/* 10 Tasks indicator for IoT */}
+                {project.tasks && (
+                  <div className="mt-3 py-1.5 px-2.5 rounded-lg bg-accentTwo/10 border border-accentTwo/30 flex items-center justify-between">
+                    <span className="font-mono text-[10px] text-accentTwo font-semibold">
+                      10 APPLIED TASKS (T041–T050)
+                    </span>
+                    <span className="font-mono text-[9px] text-accent font-bold">
+                      ✓ PASS
+                    </span>
+                  </div>
+                )}
               </div>
-              <div className="flex items-center justify-between font-mono text-xs text-accentTwo group-hover:underline">
-                <span>INSPECT DETAILS</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+
+              {/* Bottom Section */}
+              <div className="mt-6 pt-4 border-t border-neutral-800/80">
+                <div className="flex flex-wrap gap-1 mb-4">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono text-[9px] uppercase px-2 py-0.5 rounded bg-neutral-800/90 text-muted"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex items-center justify-between font-mono text-xs text-accentTwo group-hover:underline">
+                  <span>INSPECT DETAILS</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </div>
               </div>
             </div>
           </div>
