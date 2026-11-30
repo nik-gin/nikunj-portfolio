@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="dark crt-enabled">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIKUNJ CHAPTE ✦ Developer & Entrepreneur</title>
+    
+    <!-- Google Fonts: Instrument Serif & IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-background text-primary font-serif selection:bg-highlight/30 selection:text-white overflow-x-hidden antialiased">
+    <!-- SVG Filter Defs for CRT ink and phosphor processing -->
+    <svg class="pointer-events-none fixed -top-[9999px] -left-[9999px] w-0 h-0" aria-hidden="true">
+      <defs>
+        <!-- CRT Ink analog bleed filter -->
+        <filter id="crt-ink">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+          <feGaussianBlur in="displaced" stdDeviation="0.4" result="blurred" />
+          <feMerge>
+            <feMergeNode in="blurred" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <!-- CRT Phosphor Blue Image Filter -->
+        <filter id="crt-imageBlue">
+          <feColorMatrix type="matrix" values="
+            0.2 0.3 0.1 0 0
+            0.2 0.3 0.1 0 0
+            0.5 0.5 0.8 0 0
+            0   0   0   1 0" result="tinted" />
+          <feComponentTransfer in="tinted" result="stepped">
+            <feFuncR type="discrete" tableValues="0 0.14 0.3 0.5 0.7 0.86 1" />
+            <feFuncG type="discrete" tableValues="0 0.14 0.3 0.5 0.7 0.86 1" />
+            <feFuncB type="discrete" tableValues="0.1 0.25 0.45 0.65 0.85 0.95 1" />
+          </feComponentTransfer>
+          <feGaussianBlur in="stepped" stdDeviation="0.5" result="glow" />
+          <feMerge>
+            <feMergeNode in="stepped" />
+            <feMergeNode in="glow" />
+          </feMerge>
+        </filter>
+
+        <!-- CRT Phosphor Hover Filter (colorized, sharp) -->
+        <filter id="crt-imageBlueHover">
+          <feColorMatrix type="saturate" values="1.2" result="sat" />
+          <feGaussianBlur in="sat" stdDeviation="0.2" result="soft" />
+          <feMerge>
+            <feMergeNode in="sat" />
+            <feMergeNode in="soft" />
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
